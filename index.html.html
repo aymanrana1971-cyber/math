@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أسئلة اختيار من متعدد - الاقترانات والمقادير الجبرية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 10px;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .designer {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            background: #f1f1f1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 15px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .tab:hover {
+            background: #e0e0e0;
+        }
+        
+        .tab.active {
+            color: white;
+        }
+        
+        .easy.active {
+            background: #4CAF50;
+        }
+        
+        .medium.active {
+            background: #FF9800;
+        }
+        
+        .hard.active {
+            background: #F44336;
+        }
+        
+        .questions-container {
+            display: block;
+        }
+        
+        .question {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-right: 5px solid;
+            transition: transform 0.3s ease;
+        }
+        
+        .question:hover {
+            transform: translateY(-5px);
+        }
+        
+        .question.easy {
+            border-right-color: #4CAF50;
+        }
+        
+        .question.medium {
+            border-right-color: #FF9800;
+        }
+        
+        .question.hard {
+            border-right-color: #F44336;
+        }
+        
+        .question-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .options {
+            list-style-type: none;
+        }
+        
+        .option {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+        
+        .option:hover {
+            background: #e9f7ef;
+            border-color: #4CAF50;
+        }
+        
+        .answer {
+            margin-top: 15px;
+            padding: 15px;
+            background: #e8f5e9;
+            border-radius: 8px;
+            border-left: 4px solid #4CAF50;
+            display: none;
+            font-weight: bold;
+        }
+        
+        .show-answer-btn {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 15px;
+            transition: background 0.3s ease;
+        }
+        
+        .show-answer-btn:hover {
+            background: #0b7dda;
+        }
+        
+        .fraction {
+            display: inline-block;
+            position: relative;
+            vertical-align: middle;
+            text-align: center;
+            margin: 0 2px;
+        }
+        
+        .fraction > span {
+            display: block;
+            padding: 0 5px;
+        }
+        
+        .fraction .num {
+            border-bottom: 1px solid #000;
+        }
+        
+        .fraction .den {
+        }
+        
+        .math {
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: #f1f1f1;
+            border-radius: 10px;
+            color: #666;
+        }
+        
+        .page-number {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.1rem;
+            color: #666;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        
+        .page-btn {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            margin: 2px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .page-btn:hover {
+            background: #0b7dda;
+        }
+        
+        .page-btn.active {
+            background: #4CAF50;
+        }
+        
+        .page-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+        }
+        
+        .page-nav {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+        }
+        
+        .nav-btn {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .nav-btn:hover {
+            background: #0b7dda;
+        }
+        
+        .nav-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>أسئلة اختيار من متعدد</h1>
+            <h2>الاقترانات والمقادير الجبرية</h2>
+            <div class="designer">تصميم: أيمن قهوجي</div>
+        </div>
+        
+        <div class="tabs">
+            <div class="tab easy active" onclick="showTab('easy')">أسئلة سهلة</div>
+            <div class="tab medium" onclick="showTab('medium')">أسئلة متوسطة</div>
+            <div class="tab hard" onclick="showTab('hard')">أسئلة صعبة</div>
+        </div>
+        
+        <div id="questions-container" class="questions-container">
+            <!-- سيتم عرض الأسئلة هنا بواسطة JavaScript -->
+        </div>
+        
+        <div class="page-nav">
+            <button class="nav-btn" id="prev-btn" onclick="previousPage()">الصفحة السابقة</button>
+            <button class="nav-btn" id="next-btn" onclick="nextPage()">الصفحة التالية</button>
+        </div>
+        
+        <div class="page-number" id="page-number">الصفحة 1 من 27</div>
+        
+        <div class="pagination" id="pagination">
+            <!-- سيتم عرض أزرار الصفحات هنا بواسطة JavaScript -->
+        </div>
+        
+        <div class="footer">
+            <p>تصميم وتنفيذ: أيمن قهوجي | جميع الحقوق محفوظة © 2023</p>
+            <p>هذا الملف يحتوي على 135 سؤالًا مقسمة على 27 صفحة</p>
+            <p>كل صفحة تحتوي على 5 أسئلة من نفس مستوى الصعوبة</p>
+        </div>
+    </div>
+    
+    <script>
+        // مصفوفة تحتوي على جميع الأسئلة
+        const allQuestions = [
+            // أسئلة سهلة (الصفحات 1-9)
+            // الصفحة 1
+            {
+                difficulty: "easy",
+                text: "إذا كان حجم الصندوق <span class='math'>x<sup>2</sup>(x + 6)(19 - x) = 348</span> سم<sup>3</sup>، فما قيمة <span class='math'>x</span>؟",
+                options: ["أ) 2", "ب) 3", "ج) 4", "د) 5"],
+                answer: "ب) 3"
+            },
+            {
+                difficulty: "easy",
+                text: "أوجد باقي قسمة <span class='math'>P(x) = 7x<sup>3</sup> + 6x<sup>2</sup> - 2x + 1</span> على <span class='math'>h(x) = x - 3</span>.",
+                options: ["أ) 74", "ب) 27", "ج) 18", "د) 9"],
+                answer: "أ) 74"
+            },
+            {
+                difficulty: "easy",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 14x - 24 = 0</span>.",
+                options: ["أ) -4, -3, 2", "ب) -2, 3, 4", "ج) -3, -2, 4", "د) -4, 2, 3"],
+                answer: "ب) -2, 3, 4"
+            },
+            {
+                difficulty: "easy",
+                text: "إذا كان <span class='math'>P(x) = 6x<sup>3</sup> + 5x<sup>2</sup> - 12x - 1</span>، فأثبت أن <span class='math'>x + 4</span> عامل من عوامل <span class='math'>P(x)</span>.",
+                options: [
+                    "أ) صحيح لأن <span class='math'>P(-4) = 0</span>",
+                    "ب) خطأ لأن <span class='math'>P(-4) ≠ 0</span>",
+                    "ج) صحيح لأن <span class='math'>P(4) = 0</span>",
+                    "د) خطأ لأن <span class='math'>P(4) ≠ 0</span>"
+                ],
+                answer: "أ) صحيح لأن <span class='math'>P(-4) = 0</span>"
+            },
+            {
+                difficulty: "easy",
+                text: "أوجد جذور المعادلة: <span class='math'>x<sup>3</sup> - 9x + 9 = 0</span>.",
+                options: ["أ) -3, -1, 3", "ب) -3, 1, 3", "ج) -1, 3, 3", "د) 1, 3, 3"],
+                answer: "ج) -1, 3, 3"
+            },
+            // الصفحة 2
+            {
+                difficulty: "easy",
+                text: "أوجد مجموعة الأصفاء الصحيحة المحتملة للدالة <span class='math'>P(x) = 2x<sup>3</sup> + 13x<sup>2</sup> + 6x + 1</span>.",
+                options: [
+                    "أ) <span class='math'>±1, ±<div class='fraction'><span class='num'>1</span><span class='den'>2</span></div></span>",
+                    "ب) <span class='math'>±1, ±<div class='fraction'><span class='num'>1</span><span class='den'>3</span></div></span>",
+                    "ج) <span class='math'>±1, ±<div class='fraction'><span class='num'>1</span><span class='den'>5</span></div></span>",
+                    "د) <span class='math'>±1, ±<div class='fraction'><span class='num'>1</span><span class='den'>7</span></div></span>"
+                ],
+                answer: "أ) <span class='math'>±1, ±<div class='fraction'><span class='num'>1</span><span class='den'>2</span></div></span>"
+            },
+            {
+                difficulty: "easy",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 3x<sup>2</sup> + 4 = 0</span>.",
+                options: ["أ) -1, 2, 2", "ب) 1, 2, 2", "ج) -1, -2, 2", "د) 1, -2, 2"],
+                answer: "أ) -1, 2, 2"
+            },
+            {
+                difficulty: "easy",
+                text: "إذا كان <span class='math'>P(x) = x<sup>3</sup> + 2x<sup>2</sup> - 5x - 6</span>، فأوجد قيمة <span class='math'>P(2)</span>.",
+                options: ["أ) 0", "ب) 4", "ج) 8", "د) 12"],
+                answer: "أ) 0"
+            },
+            {
+                difficulty: "easy",
+                text: "أوجد باقي قسمة <span class='math'>P(x) = 2x<sup>3</sup> - 5x<sup>2</sup> + 4x - 3</span> على <span class='math'>x - 1</span>.",
+                options: ["أ) -2", "ب) 0", "ج) 2", "د) 4"],
+                answer: "أ) -2"
+            },
+            {
+                difficulty: "easy",
+                text: "حل المعادلة: <span class='math'>x<sup>2</sup> - 5x + 6 = 0</span>.",
+                options: ["أ) 2, 3", "ب) -2, -3", "ج) 1, 6", "د) -1, -6"],
+                answer: "أ) 2, 3"
+            },
+            // الصفحة 3
+            {
+                difficulty: "easy",
+                text: "إذا كان <span class='math'>P(x) = 3x<sup>3</sup> - 2x<sup>2</sup> + 5x - 7</span>، فأوجد قيمة <span class='math'>P(1)</span>.",
+                options: ["أ) -1", "ب) 0", "ج) 1", "د) 2"],
+                answer: "أ) -1"
+            },
+            {
+                difficulty: "easy",
+                text: "أوجد باقي قسمة <span class='math'>P(x) = 4x<sup>3</sup> - 3x<sup>2</sup> + 2x - 5</span> على <span class='math'>x + 1</span>.",
+                options: ["أ) -14", "ب) -10", "ج) -6", "د) -2"],
+                answer: "أ) -14"
+            },
+            {
+                difficulty: "easy",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 6x<sup>2</sup> + 11x - 6 = 0</span>.",
+                options: ["أ) 1, 2, 3", "ب) -1, 2, 3", "ج) 1, -2, 3", "د) 1, 2, -3"],
+                answer: "أ) 1, 2, 3"
+            },
+            {
+                difficulty: "easy",
+                text: "إذا كان <span class='math'>P(x) = 2x<sup>3</sup> + x<sup>2</sup> - 13x + 6</span>، فأوجد قيمة <span class='math'>P(1)</span>.",
+                options: ["أ) -4", "ب) 0", "ج) 4", "د) 8"],
+                answer: "أ) -4"
+            },
+            {
+                difficulty: "easy",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 7x + 6 = 0</span>.",
+                options: ["أ) -3, -2, 1", "ب) -3, 1, 2", "ج) -2, -1, 3", "د) -1, 2, 3"],
+                answer: "ب) -3, 1, 2"
+            },
+            // الصفحة 4
+            {
+                difficulty: "easy",
+                text: "أوجد باقي قسمة <span class='math'>P(x) = 5x<sup>3</sup> - 2x<sup>2</sup> + 3x - 4</span> على <span class='math'>x - 2</span>.",
+                options: ["أ) 30", "ب) 32", "ج) 34", "د) 36"],
+                answer: "ب) 32"
+            },
+            {
+                difficulty: "easy",
+                text: "إذا كان <span class='math'>P(x) = x<sup>3</sup> - 4x<sup>2</sup> + x + 6</span>، فأوجد قيمة <span class='math'>P(3)</span>.",
+                options: ["أ) 0", "ب) 3", "ج) 6", "د) 9"],
+                answer: "أ) 0"
+            },
+            {
+                difficulty: "easy",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 3x<sup>2</sup> - 4x + 12 = 0</span>.",
+                options: ["أ) -3, -2, 2", "ب) -2, 2, 3", "ج) -3, 2, 2", "د) -2, -2, 3"],
+                answer: "ب) -2, 2, 3"
+            },
+            {
+                difficulty: "easy",
+                text: "أوجد باقي قسمة <span class='math'>P(x) = 3x<sup>3</sup> + 2x<sup>2</sup> - 5x + 1</span> على <span class='math'>x + 2</span>.",
+                options: ["أ) -11", "ب) -7", "ج) -3", "د) 1"],
+                answer: "ب) -7"
+            },
+            {
+                difficulty: "easy",
+                text: "إذا كان <span class='math'>P(x) = 2x<sup>3</sup> - 5x<sup>2</sup> + 3x - 7</span>، فأوجد قيمة <span class='math'>P(0)</span>.",
+                options: ["أ) -7", "ب) -3", "ج) 3", "د) 7"],
+                answer: "أ) -7"
+            },
+            // الصفحة 5
+            {
+                difficulty: "easy",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 2x<sup>2</sup> - x + 2 = 0</span>.",
+                options: ["أ) -2, -1, 1", "ب) -2, 1, 1", "ج) -1, 1, 2", "د) 1, 1, 2"],
+                answer: "ج) -1, 1, 2"
+            },
+            {
+                difficulty: "easy",
+                text: "أوجد باقي قسمة <span class='math'>P(x) = 4x<sup>3</sup> - 3x<sup>2</sup> + 2x - 1</span> على <span class='math'>x - 1</span>.",
+                options: ["أ) 1", "ب) 2", "ج) 3", "د) 4"],
+                answer: "ب) 2"
+            },
+            {
+                difficulty: "easy",
+                text: "إذا كان <span class='math'>P(x) = x<sup>3</sup> - 3x<sup>2</sup> + 2x + 1</span>، فأوجد قيمة <span class='math'>P(2)</span>.",
+                options: ["أ) 1", "ب) 2", "ج) 3", "د) 4"],
+                answer: "أ) 1"
+            },
+            {
+                difficulty: "easy",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - x<sup>2</sup> - 8x + 12 = 0</span>.",
+                options: ["أ) -3, -2, 2", "ب) -3, 2, 2", "ج) -2, 2, 3", "د) 2, 2, 3"],
+                answer: "ج) -2, 2, 3"
+            },
+            {
+                difficulty: "easy",
+                text: "أوجد باقي قسمة <span class='math'>P(x) = 5x<sup>3</sup> - 4x<sup>2</sup> + 3x - 2</span> على <span class='math'>x + 1</span>.",
+                options: ["أ) -14", "ب) -10", "ج) -6", "د) -2"],
+                answer: "أ) -14"
+            },
+            // الصفحة 6
+            {
+                difficulty: "easy",
+                text: "إذا كان <span class='math'>P(x) = 3x<sup>3</sup> - 2x<sup>2</sup> + 4x - 5</span>، فأوجد قيمة <span class='math'>P(1)</span>.",
+                options: ["أ) 0", "ب) 1", "ج) 2", "د) 3"],
+                answer: "أ) 0"
+            },
+            {
+                difficulty: "easy",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 4x<sup>2</sup> + 5x - 2 = 0</span>.",
+                options: ["أ) 1, 1, 2", "ب) -1, 1, 2", "ج) 1, 2, 2", "د) -1, 2, 2"],
+                answer: "أ) 1, 1, 2"
+            },
+            {
+                difficulty: "easy",
+                text: "أوجد باقي قسمة <span class='math'>P(x) = 2x<sup>3</sup> - 3x<sup>2</sup> + 5x - 7</span> على <span class='math'>x - 2</span>.",
+                options: ["أ) 3", "ب) 5", "ج) 7", "د) 9"],
+                answer: "ب) 5"
+            },
+            {
+                difficulty: "easy",
+                text: "إذا كان <span class='math'>P(x) = x<sup>3</sup> - 2x<sup>2</sup> + 3x - 4</span>، فأوجد قيمة <span class='math'>P(3)</span>.",
+                options: ["أ) 10", "ب) 12", "ج) 14", "د) 16"],
+                answer: "ج) 14"
+            },
+            {
+                difficulty: "easy",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 5x<sup>2</sup> + 8x - 4 = 0</span>.",
+                options: ["أ) 1, 2, 2", "ب) -1, 2, 2", "ج) 1, -2, 2", "د) 1, 2, -2"],
+                answer: "أ) 1, 2, 2"
+            },
+            // الصفحة 7
+            {
+                difficulty: "easy",
+                text: "أوجد باقي قسمة <span class='math'>P(x) = 4x<sup>3</sup> - 5x<sup>2</sup> + 3x - 2</span> على <span class='math'>x + 2</span>.",
+                options: ["أ) -48", "ب) -44", "ج) -40", "د) -36"],
+                answer: "أ) -48"
+            },
+            {
+                difficulty: "easy",
+                text: "إذا كان <span class='math'>P(x) = 2x<sup>3</sup> - 4x<sup>2</sup> + 3x - 1</span>، فأوجد قيمة <span class='math'>P(2)</span>.",
+                options: ["أ) 3", "ب) 5", "ج) 7", "د) 9"],
+                answer: "أ) 3"
+            },
+            {
+                difficulty: "easy",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 3x<sup>2</sup> - 6x + 8 = 0</span>.",
+                options: ["أ) -4, -2, 1", "ب) -4, 1, 2", "ج) -2, 1, 4", "د) 1, 2, 4"],
+                answer: "ب) -4, 1, 2"
+            },
+            {
+                difficulty: "easy",
+                text: "أوجد باقي قسمة <span class='math'>P(x) = 3x<sup>3</sup> - 2x<sup>2</sup> + 4x - 5</span> على <span class='math'>x - 1</span>.",
+                options: ["أ) 0", "ب) 1", "ج) 2", "د) 3"],
+                answer: "أ) 0"
+            },
+            {
+                difficulty: "easy",
+                text: "إذا كان <span class='math'>P(x) = x<sup>3</sup> - 3x<sup>2</sup> + 2x + 5</span>، فأوجد قيمة <span class='math'>P(0)</span>.",
+                options: ["أ) 3", "ب) 4", "ج) 5", "د) 6"],
+                answer: "ج) 5"
+            },
+            // الصفحة 8
+            {
+                difficulty: "easy",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 6x<sup>2</sup> + 3x + 10 = 0</span>.",
+                options: ["أ) -2, -1, 5", "ب) -2, 1, 5", "ج) -1, 2, 5", "د) 1, 2, 5"],
+                answer: "ب) -2, 1, 5"
+            },
+            {
+                difficulty: "easy",
+                text: "أوجد باقي قسمة <span class='math'>P(x) = 5x<sup>3</sup> - 3x<sup>2</sup> + 2x - 4</span> على <span class='math'>x + 1</span>.",
+                options: ["أ) -14", "ب) -10", "ج) -6", "د) -2"],
+                answer: "أ) -14"
+            },
+            {
+                difficulty: "easy",
+                text: "إذا كان <span class='math'>P(x) = 2x<sup>3</sup> - 5x<sup>2</sup> + 4x - 3</span>، فأوجد قيمة <span class='math'>P(3)</span>.",
+                options: ["أ) 12", "ب) 18", "ج) 24", "د) 30"],
+                answer: "ج) 24"
+            },
+            {
+                difficulty: "easy",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 2x<sup>2</sup> - 5x + 6 = 0</span>.",
+                options: ["أ) -3, -2, 1", "ب) -3, 1, 2", "ج) -2, 1, 3", "د) 1, 2, 3"],
+                answer: "ج) -2, 1, 3"
+            },
+            {
+                difficulty: "easy",
+                text: "أوجد باقي قسمة <span class='math'>P(x) = 4x<sup>3</sup> - 2x<sup>2</sup> + 3x - 5</span> على <span class='math'>x - 2</span>.",
+                options: ["أ) 19", "ب) 21", "ج) 23", "د) 25"],
+                answer: "أ) 19"
+            },
+            // الصفحة 9
+            {
+                difficulty: "easy",
+                text: "إذا كان <span class='math'>P(x) = 3x<sup>3</sup> - 4x<sup>2</sup> + 2x - 1</span>، فأوجد قيمة <span class='math'>P(1)</span>.",
+                options: ["أ) 0", "ب) 1", "ج) 2", "د) 3"],
+                answer: "أ) 0"
+            },
+            {
+                difficulty: "easy",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 4x<sup>2</sup> + x + 6 = 0</span>.",
+                options: ["أ) -2, -1, 3", "ب) -2, 1, 3", "ج) -1, 2, 3", "د) 1, 2, 3"],
+                answer: "ب) -2, 1, 3"
+            },
+            {
+                difficulty: "easy",
+                text: "أوجد باقي قسمة <span class='math'>P(x) = 2x<sup>3</sup> - 3x<sup>2</sup> + 5x - 7</span> على <span class='math'>x + 2</span>.",
+                options: ["أ) -37", "ب) -33", "ج) -29", "د) -25"],
+                answer: "أ) -37"
+            },
+            {
+                difficulty: "easy",
+                text: "إذا كان <span class='math'>P(x) = x<sup>3</sup> - 2x<sup>2</sup> + 3x - 4</span>، فأوجد قيمة <span class='math'>P(2)</span>.",
+                options: ["أ) 0", "ب) 2", "ج) 4", "د) 6"],
+                answer: "ب) 2"
+            },
+            {
+                difficulty: "easy",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 5x<sup>2</sup> + 7x - 3 = 0</span>.",
+                options: ["أ) 1, 1, 3", "ب) -1, 1, 3", "ج) 1, 3, 3", "د) -1, 3, 3"],
+                answer: "أ) 1, 1, 3"
+            },
+            
+            // أسئلة متوسطة (الصفحات 10-18)
+            // الصفحة 10
+            {
+                difficulty: "medium",
+                text: "أوجد أبعاد مكعب حجمه <span class='math'>180</span> سم<sup>3</sup> إذا كان طول ضلع قاعدته <span class='math'>x</span> وارتفاعه <span class='math'>x + 1</span>.",
+                options: ["أ) 4 سم، 5 سم، 9 سم", "ب) 3 سم، 6 سم، 10 سم", "ج) 5 سم، 6 سم، 6 سم", "د) 4 سم، 5 سم، 5 سم"],
+                answer: "أ) 4 سم، 5 سم، 9 سم"
+            },
+            {
+                difficulty: "medium",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 3x<sup>2</sup> + 4 = 0</span>.",
+                options: ["أ) -1, 2, 2", "ب) 1, 2, 2", "ج) -1, -2, 2", "د) 1, -2, 2"],
+                answer: "أ) -1, 2, 2"
+            },
+            {
+                difficulty: "medium",
+                text: "إذا كان <span class='math'>P(x) = 2x<sup>3</sup> - 5x<sup>2</sup> + 4x - 3</span>، فأوجد باقي قسمة <span class='math'>P(x)</span> على <span class='math'>(x - 1)(x + 2)</span>.",
+                options: ["أ) -7", "ب) 7", "ج) -14", "د) 14"],
+                answer: "أ) -7"
+            },
+            {
+                difficulty: "medium",
+                text: "أوجد قيمة <span class='math'>k</span> إذا كان <span class='math'>x = 2</span> جذراً للمعادلة: <span class='math'>x<sup>3</sup> - kx<sup>2</sup> + 2x - 8 = 0</span>.",
+                options: ["أ) 3", "ب) 4", "ج) 5", "د) 6"],
+                answer: "ب) 4"
+            },
+            {
+                difficulty: "medium",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 6x<sup>2</sup> + 11x - 6 = 0</span>.",
+                options: ["أ) 1, 2, 3", "ب) -1, 2, 3", "ج) 1, -2, 3", "د) 1, 2, -3"],
+                answer: "أ) 1, 2, 3"
+            },
+            // الصفحة 11
+            {
+                difficulty: "medium",
+                text: "إذا كان <span class='math'>P(x) = x<sup>3</sup> - 3x<sup>2</sup> + 2x + 1</span>، فأوجد قيمة <span class='math'>P(3)</span>.",
+                options: ["أ) 1", "ب) 4", "ج) 7", "د) 10"],
+                answer: "ج) 7"
+            },
+            {
+                difficulty: "medium",
+                text: "أوجد باقي قسمة <span class='math'>P(x) = 3x<sup>3</sup> - 2x<sup>2</sup> + 5x - 7</span> على <span class='math'>x + 1</span>.",
+                options: ["أ) -17", "ب) -13", "ج) -9", "د) -5"],
+                answer: "أ) -17"
+            },
+            {
+                difficulty: "medium",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 4x<sup>2</sup> + x + 6 = 0</span>.",
+                options: ["أ) -1, 2, 3", "ب) 1, -2, 3", "ج) -1, -2, -3", "د) 1, 2, -3"],
+                answer: "أ) -1, 2, 3"
+            },
+            {
+                difficulty: "medium",
+                text: "إذا كان <span class='math'>P(x) = 2x<sup>3</sup> + x<sup>2</sup> - 13x + 6</span>، فأوجد قيمة <span class='math'>P(1)</span>.",
+                options: ["أ) -4", "ب) 0", "ج) 4", "د) 8"],
+                answer: "أ) -4"
+            },
+            {
+                difficulty: "medium",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 7x + 6 = 0</span>.",
+                options: ["أ) -3, -2, 1", "ب) -3, 1, 2", "ج) -2, -1, 3", "د) -1, 2, 3"],
+                answer: "ب) -3, 1, 2"
+            },
+            // الصفحة 12
+            {
+                difficulty: "medium",
+                text: "أوجد باقي قسمة <span class='math'>P(x) = 4x<sup>3</sup> - 3x<sup>2</sup> + 2x - 5</span> على <span class='math'>x - 2</span>.",
+                options: ["أ) 19", "ب) 21", "ج) 23", "د) 25"],
+                answer: "أ) 19"
+            },
+            {
+                difficulty: "medium",
+                text: "إذا كان <span class='math'>P(x) = x<sup>3</sup> - 4x<sup>2</sup> + 5x - 2</span>، فأوجد قيمة <span class='math'>P(1)</span>.",
+                options: ["أ) 0", "ب) 1", "ج) 2", "د) 3"],
+                answer: "أ) 0"
+            },
+            {
+                difficulty: "medium",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 2x<sup>2</sup> - 5x + 6 = 0</span>.",
+                options: ["أ) -3, -2, 1", "ب) -3, 1, 2", "ج) -2, 1, 3", "د) 1, 2, 3"],
+                answer: "ج) -2, 1, 3"
+            },
+            {
+                difficulty: "medium",
+                text: "أوجد باقي قسمة <span class='math'>P(x) = 3x<sup>3</sup> + 2x<sup>2</sup> - 5x + 1</span> على <span class='math'>x + 2</span>.",
+                options: ["أ) -11", "ب) -7", "ج) -3", "د) 1"],
+                answer: "ب) -7"
+            },
+            {
+                difficulty: "medium",
+                text: "إذا كان <span class='math'>P(x) = 2x<sup>3</sup> - 5x<sup>2</sup> + 3x - 7</span>، فأوجد قيمة <span class='math'>P(0)</span>.",
+                options: ["أ) -7", "ب) -3", "ج) 3", "د) 7"],
+                answer: "أ) -7"
+            },
+            // الصفحة 13
+            {
+                difficulty: "medium",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 3x<sup>2</sup> - 4x + 12 = 0</span>.",
+                options: ["أ) -3, -2, 2", "ب) -2, 2, 3", "ج) -3, 2, 2", "د) -2, -2, 3"],
+                answer: "ب) -2, 2, 3"
+            },
+            {
+                difficulty: "medium",
+                text: "أوجد باقي قسمة <span class='math'>P(x) = 5x<sup>3</sup> - 4x<sup>2</sup> + 3x - 2</span> على <span class='math'>x - 1</span>.",
+                options: ["أ) 1", "ب) 2", "ج) 3", "د) 4"],
+                answer: "ب) 2"
+            },
+            {
+                difficulty: "medium",
+                text: "إذا كان <span class='math'>P(x) = x<sup>3</sup> - 3x<sup>2</sup> + 2x + 1</span>، فأوجد قيمة <span class='math'>P(2)</span>.",
+                options: ["أ) 1", "ب) 2", "ج) 3", "د) 4"],
+                answer: "أ) 1"
+            },
+            {
+                difficulty: "medium",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - x<sup>2</sup> - 8x + 12 = 0</span>.",
+                options: ["أ) -3, -2, 2", "ب) -3, 2, 2", "ج) -2, 2, 3", "د) 2, 2, 3"],
+                answer: "ج) -2, 2, 3"
+            },
+            {
+                difficulty: "medium",
+                text: "أوجد باقي قسمة <span class='math'>P(x) = 4x<sup>3</sup> - 5x<sup>2</sup> + 3x - 2</span> على <span class='math'>x + 1</span>.",
+                options: ["أ) -14", "ب) -10", "ج) -6", "د) -2"],
+                answer: "أ) -14"
+            },
+            // الصفحة 14
+            {
+                difficulty: "medium",
+                text: "إذا كان <span class='math'>P(x) = 3x<sup>3</sup> - 2x<sup>2</sup> + 4x - 5</span>، فأوجد قيمة <span class='math'>P(1)</span>.",
+                options: ["أ) 0", "ب) 1", "ج) 2", "د) 3"],
+                answer: "أ) 0"
+            },
+            {
+                difficulty: "medium",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 4x<sup>2</sup> + 5x - 2 = 0</span>.",
+                options: ["أ) 1, 1, 2", "ب) -1, 1, 2", "ج) 1, 2, 2", "د) -1, 2, 2"],
+                answer: "أ) 1, 1, 2"
+            },
+            {
+                difficulty: "medium",
+                text: "أوجد باقي قسمة <span class='math'>P(x) = 2x<sup>3</sup> - 3x<sup>2</sup> + 5x - 7</span> على <span class='math'>x - 2</span>.",
+                options: ["أ) 3", "ب) 5", "ج) 7", "د) 9"],
+                answer: "ب) 5"
+            },
+            {
+                difficulty: "medium",
+                text: "إذا كان <span class='math'>P(x) = x<sup>3</sup> - 2x<sup>2</sup> + 3x - 4</span>، فأوجد قيمة <span class='math'>P(3)</span>.",
+                options: ["أ) 10", "ب) 12", "ج) 14", "د) 16"],
+                answer: "ج) 14"
+            },
+            {
+                difficulty: "medium",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 5x<sup>2</sup> + 8x - 4 = 0</span>.",
+                options: ["أ) 1, 2, 2", "ب) -1, 2, 2", "ج) 1, -2, 2", "د) 1, 2, -2"],
+                answer: "أ) 1, 2, 2"
+            },
+            // الصفحة 15
+            {
+                difficulty: "medium",
+                text: "أوجد باقي قسمة <span class='math'>P(x) = 4x<sup>3</sup> - 5x<sup>2</sup> + 3x - 2</span> على <span class='math'>x + 2</span>.",
+                options: ["أ) -48", "ب) -44", "ج) -40", "د) -36"],
+                answer: "أ) -48"
+            },
+            {
+                difficulty: "medium",
+                text: "إذا كان <span class='math'>P(x) = 2x<sup>3</sup> - 4x<sup>2</sup> + 3x - 1</span>، فأوجد قيمة <span class='math'>P(2)</span>.",
+                options: ["أ) 3", "ب) 5", "ج) 7", "د) 9"],
+                answer: "أ) 3"
+            },
+            {
+                difficulty: "medium",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 3x<sup>2</sup> - 6x + 8 = 0</span>.",
+                options: ["أ) -4, -2, 1", "ب) -4, 1, 2", "ج) -2, 1, 4", "د) 1, 2, 4"],
+                answer: "ب) -4, 1, 2"
+            },
+            {
+                difficulty: "medium",
+                text: "أوجد باقي قسمة <span class='math'>P(x) = 3x<sup>3</sup> - 2x<sup>2</sup> + 4x - 5</span> على <span class='math'>x - 1</span>.",
+                options: ["أ) 0", "ب) 1", "ج) 2", "د) 3"],
+                answer: "أ) 0"
+            },
+            {
+                difficulty: "medium",
+                text: "إذا كان <span class='math'>P(x) = x<sup>3</sup> - 3x<sup>2</sup> + 2x + 5</span>، فأوجد قيمة <span class='math'>P(0)</span>.",
+                options: ["أ) 3", "ب) 4", "ج) 5", "د) 6"],
+                answer: "ج) 5"
+            },
+            // الصفحة 16
+            {
+                difficulty: "medium",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 6x<sup>2</sup> + 3x + 10 = 0</span>.",
+                options: ["أ) -2, -1, 5", "ب) -2, 1, 5", "ج) -1, 2, 5", "د) 1, 2, 5"],
+                answer: "ب) -2, 1, 5"
+            },
+            {
+                difficulty: "medium",
+                text: "أوجد باقي قسمة <span class='math'>P(x) = 5x<sup>3</sup> - 3x<sup>2</sup> + 2x - 4</span> على <span class='math'>x + 1</span>.",
+                options: ["أ) -14", "ب) -10", "ج) -6", "د) -2"],
+                answer: "أ) -14"
+            },
+            {
+                difficulty: "medium",
+                text: "إذا كان <span class='math'>P(x) = 2x<sup>3</sup> - 5x<sup>2</sup> + 4x - 3</span>، فأوجد قيمة <span class='math'>P(3)</span>.",
+                options: ["أ) 12", "ب) 18", "ج) 24", "د) 30"],
+                answer: "ج) 24"
+            },
+            {
+                difficulty: "medium",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 2x<sup>2</sup> - 5x + 6 = 0</span>.",
+                options: ["أ) -3, -2, 1", "ب) -3, 1, 2", "ج) -2, 1, 3", "د) 1, 2, 3"],
+                answer: "ج) -2, 1, 3"
+            },
+            {
+                difficulty: "medium",
+                text: "أوجد باقي قسمة <span class='math'>P(x) = 4x<sup>3</sup> - 2x<sup>2</sup> + 3x - 5</span> على <span class='math'>x - 2</span>.",
+                options: ["أ) 19", "ب) 21", "ج) 23", "د) 25"],
+                answer: "أ) 19"
+            },
+            // الصفحة 17
+            {
+                difficulty: "medium",
+                text: "إذا كان <span class='math'>P(x) = 3x<sup>3</sup> - 4x<sup>2</sup> + 2x - 1</span>، فأوجد قيمة <span class='math'>P(1)</span>.",
+                options: ["أ) 0", "ب) 1", "ج) 2", "د) 3"],
+                answer: "أ) 0"
+            },
+            {
+                difficulty: "medium",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 4x<sup>2</sup> + x + 6 = 0</span>.",
+                options: ["أ) -2, -1, 3", "ب) -2, 1, 3", "ج) -1, 2, 3", "د) 1, 2, 3"],
+                answer: "ب) -2, 1, 3"
+            },
+            {
+                difficulty: "medium",
+                text: "أوجد باقي قسمة <span class='math'>P(x) = 2x<sup>3</sup> - 3x<sup>2</sup> + 5x - 7</span> على <span class='math'>x + 2</span>.",
+                options: ["أ) -37", "ب) -33", "ج) -29", "د) -25"],
+                answer: "أ) -37"
+            },
+            {
+                difficulty: "medium",
+                text: "إذا كان <span class='math'>P(x) = x<sup>3</sup> - 2x<sup>2</sup> + 3x - 4</span>، فأوجد قيمة <span class='math'>P(2)</span>.",
+                options: ["أ) 0", "ب) 2", "ج) 4", "د) 6"],
+                answer: "ب) 2"
+            },
+            {
+                difficulty: "medium",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 5x<sup>2</sup> + 7x - 3 = 0</span>.",
+                options: ["أ) 1, 1, 3", "ب) -1, 1, 3", "ج) 1, 3, 3", "د) -1, 3, 3"],
+                answer: "أ) 1, 1, 3"
+            },
+            // الصفحة 18
+            {
+                difficulty: "medium",
+                text: "أوجد باقي قسمة <span class='math'>P(x) = 5x<sup>3</sup> - 4x<sup>2</sup> + 3x - 2</span> على <span class='math'>x - 3</span>.",
+                options: ["أ) 76", "ب) 82", "ج) 88", "د) 94"],
+                answer: "ب) 82"
+            },
+            {
+                difficulty: "medium",
+                text: "إذا كان <span class='math'>P(x) = 2x<sup>3</sup> - 3x<sup>2</sup> + 4x - 5</span>، فأوجد قيمة <span class='math'>P(4)</span>.",
+                options: ["أ) 79", "ب) 83", "ج) 87", "د) 91"],
+                answer: "أ) 79"
+            },
+            {
+                difficulty: "medium",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 7x<sup>2</sup> + 14x - 8 = 0</span>.",
+                options: ["أ) 1, 2, 4", "ب) -1, 2, 4", "ج) 1, -2, 4", "د) 1, 2, -4"],
+                answer: "أ) 1, 2, 4"
+            },
+            {
+                difficulty: "medium",
+                text: "أوجد باقي قسمة <span class='math'>P(x) = 3x<sup>3</sup> - 2x<sup>2</sup> + 5x - 7</span> على <span class='math'>x + 3</span>.",
+                options: ["أ) -73", "ب) -67", "ج) -61", "د) -55"],
+                answer: "أ) -73"
+            },
+            {
+                difficulty: "medium",
+                text: "إذا كان <span class='math'>P(x) = x<sup>3</sup> - 4x<sup>2</sup> + 5x - 2</span>، فأوجد قيمة <span class='math'>P(5)</span>.",
+                options: ["أ) 48", "ب) 52", "ج) 56", "د) 60"],
+                answer: "أ) 48"
+            },
+            
+            // أسئلة صعبة (الصفحات 19-27)
+            // الصفحة 19
+            {
+                difficulty: "hard",
+                text: "فكك الكسر: <span class='math'><div class='fraction'><span class='num'>x<sup>2</sup> - 13</span><span class='den'>x<sup>2</sup> - x - 2</span></div></span> إلى كسور جزئية.",
+                options: [
+                    "أ) <span class='math'>3 + <div class='fraction'><span class='num'>5</span><span class='den'>x + 1</span></div></span>",
+                    "ب) <span class='math'>3 + <div class='fraction'><span class='num'>5</span><span class='den'>x - 2</span></div></span>",
+                    "ج) <span class='math'>-3 + <div class='fraction'><span class='num'>5</span><span class='den'>x + 1</span></div></span>",
+                    "د) <span class='math'>-3 + <div class='fraction'><span class='num'>5</span><span class='den'>x - 2</span></div></span>"
+                ],
+                answer: "ج) <span class='math'>-3 + <div class='fraction'><span class='num'>5</span><span class='den'>x + 1</span></div></span>"
+            },
+            {
+                difficulty: "hard",
+                text: "إذا كان <span class='math'>P(x) = x<sup>3</sup> + ax<sup>2</sup> + bx + 3</span> و <span class='math'>P(1) = 0</span> و <span class='math'>P(2) = 9</span>، فأوجد قيمتي <span class='math'>a</span> و <span class='math'>b</span>.",
+                options: [
+                    "أ) <span class='math'>a = 3, b = -7</span>",
+                    "ب) <span class='math'>a = -3, b = 7</span>",
+                    "ج) <span class='math'>a = 3, b = 7</span>",
+                    "د) <span class='math'>a = -3, b = -7</span>"
+                ],
+                answer: "ب) <span class='math'>a = -3, b = 7</span>"
+            },
+            {
+                difficulty: "hard",
+                text: "أوجد قيمة <span class='math'>p</span> في المعادلة: <span class='math'><div class='fraction'><span class='num'>5x<sup>2</sup> - 3</span><span class='den'>x<sup>3</sup> + 3</span></div> = p</span> إذا كان <span class='math'>x = 2</span>.",
+                options: [
+                    "أ) <div class='fraction'><span class='num'>17</span><span class='den'>11</span></div>",
+                    "ب) <div class='fraction'><span class='num'>11</span><span class='den'>17</span></div>",
+                    "ج) <div class='fraction'><span class='num'>17</span><span class='den'>22</span></div>",
+                    "د) <div class='fraction'><span class='num'>22</span><span class='den'>17</span></div>"
+                ],
+                answer: "أ) <div class='fraction'><span class='num'>17</span><span class='den'>11</span></div>"
+            },
+            {
+                difficulty: "hard",
+                text: "حل المعادلة: <span class='math'>x<sup>4</sup> - 5x<sup>3</sup> + 5x<sup>2</sup> + 5x - 6 = 0</span>.",
+                options: ["أ) -1, 1, 2, 3", "ب) -2, -1, 1, 3", "ج) -1, 1, 3, 2", "د) -3, -1, 1, 2"],
+                answer: "أ) -1, 1, 2, 3"
+            },
+            {
+                difficulty: "hard",
+                text: "إذا كان <span class='math'>f(x) = x<sup>3</sup> + ax<sup>2</sup> + bx + c</span> و <span class='math'>f(1) = 4</span> و <span class='math'>f(2) = 3</span> و <span class='math'>f(-1) = 6</span>، فأوجد قيم <span class='math'>a, b, c</span>.",
+                options: [
+                    "أ) <span class='math'>a = -3, b = 2, c = 4</span>",
+                    "ب) <span class='math'>a = 3, b = -2, c = 4</span>",
+                    "ج) <span class='math'>a = -3, b = 2, c = -4</span>",
+                    "د) <span class='math'>a = 3, b = -2, c = -4</span>"
+                ],
+                answer: "أ) <span class='math'>a = -3, b = 2, c = 4</span>"
+            },
+            // الصفحة 20
+            {
+                difficulty: "hard",
+                text: "فكك الكسر: <span class='math'><div class='fraction'><span class='num'>3x<sup>2</sup> + 2x - 1</span><span class='den'>x<sup>3</sup> - x</span></div></span> إلى كسور جزئية.",
+                options: [
+                    "أ) <span class='math'><div class='fraction'><span class='num'>1</span><span class='den'>x</span></div> + <div class='fraction'><span class='num'>2</span><span class='den'>x - 1</span></div> + <div class='fraction'><span class='num'>3</span><span class='den'>x + 1</span></div></span>",
+                    "ب) <span class='math'><div class='fraction'><span class='num'>1</span><span class='den'>x</span></div> + <div class='fraction'><span class='num'>3</span><span class='den'>x - 1</span></div> + <div class='fraction'><span class='num'>2</span><span class='den'>x + 1</span></div></span>",
+                    "ج) <span class='math'><div class='fraction'><span class='num'>2</span><span class='den'>x</span></div> + <div class='fraction'><span class='num'>1</span><span class='den'>x - 1</span></div> + <div class='fraction'><span class='num'>3</span><span class='den'>x + 1</span></div></span>",
+                    "د) <span class='math'><div class='fraction'><span class='num'>3</span><span class='den'>x</span></div> + <div class='fraction'><span class='num'>1</span><span class='den'>x - 1</span></div> + <div class='fraction'><span class='num'>2</span><span class='den'>x + 1</span></div></span>"
+                ],
+                answer: "ب) <span class='math'><div class='fraction'><span class='num'>1</span><span class='den'>x</span></div> + <div class='fraction'><span class='num'>3</span><span class='den'>x - 1</span></div> + <div class='fraction'><span class='num'>2</span><span class='den'>x + 1</span></div></span>"
+            },
+            {
+                difficulty: "hard",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 6x<sup>2</sup> + 11x - 6 = 0</span>.",
+                options: ["أ) 1, 2, 3", "ب) -1, 2, 3", "ج) 1, -2, 3", "د) 1, 2, -3"],
+                answer: "أ) 1, 2, 3"
+            },
+            {
+                difficulty: "hard",
+                text: "إذا كان <span class='math'>P(x) = 2x<sup>3</sup> + 3x<sup>2</sup> - 8x + 3</span>، فأوجد باقي قسمة <span class='math'>P(x)</span> على <span class='math'>x<sup>2</sup> - 1</span>.",
+                options: ["أ) -2x + 5", "ب) 2x - 5", "ج) -2x - 5", "د) 2x + 5"],
+                answer: "أ) -2x + 5"
+            },
+            {
+                difficulty: "hard",
+                text: "أوجد قيمة <span class='math'>k</span> إذا كان <span class='math'>x + 2</span> عامل من عوامل <span class='math'>P(x) = x<sup>3</sup> + kx<sup>2</sup> - 4x + 8</span>.",
+                options: ["أ) -1", "ب) 0", "ج) 1", "د) 2"],
+                answer: "ج) 1"
+            },
+            {
+                difficulty: "hard",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 3x<sup>2</sup> - 4x + 12 = 0</span>.",
+                options: ["أ) -3, -2, 2", "ب) -2, 2, 3", "ج) -3, 2, 2", "د) -2, -2, 3"],
+                answer: "ب) -2, 2, 3"
+            },
+            // الصفحة 21
+            {
+                difficulty: "hard",
+                text: "فكك الكسر: <span class='math'><div class='fraction'><span class='num'>2x<sup>2</sup> + 5x + 3</span><span class='den'>x<sup>3</sup> - x</span></div></span> إلى كسور جزئية.",
+                options: [
+                    "أ) <span class='math'><div class='fraction'><span class='num'>3</span><span class='den'>x</span></div> + <div class='fraction'><span class='num'>-1</span><span class='den'>x - 1</span></div> + <div class='fraction'><span class='num'>-2</span><span class='den'>x + 1</span></div></span>",
+                    "ب) <span class='math'><div class='fraction'><span class='num'>3</span><span class='den'>x</span></div> + <div class='fraction'><span class='num'>1</span><span class='den'>x - 1</span></div> + <div class='fraction'><span class='num'>2</span><span class='den'>x + 1</span></div></span>",
+                    "ج) <span class='math'><div class='fraction'><span class='num'>-3</span><span class='den'>x</span></div> + <div class='fraction'><span class='num'>1</span><span class='den'>x - 1</span></div> + <div class='fraction'><span class='num'>2</span><span class='den'>x + 1</span></div></span>",
+                    "د) <span class='math'><div class='fraction'><span class='num'>3</span><span class='den'>x</span></div> + <div class='fraction'><span class='num'>-1</span><span class='den'>x - 1</span></div> + <div class='fraction'><span class='num'>2</span><span class='den'>x + 1</span></div></span>"
+                ],
+                answer: "د) <span class='math'><div class='fraction'><span class='num'>3</span><span class='den'>x</span></div> + <div class='fraction'><span class='num'>-1</span><span class='den'>x - 1</span></div> + <div class='fraction'><span class='num'>2</span><span class='den'>x + 1</span></div></span>"
+            },
+            {
+                difficulty: "hard",
+                text: "إذا كان <span class='math'>P(x) = x<sup>3</sup> - 2x<sup>2</sup> - 5x + 6</span>، فأوجد باقي قسمة <span class='math'>P(x)</span> على <span class='math'>(x - 1)(x - 2)</span>.",
+                options: ["أ) 0", "ب) 1", "ج) 2", "د) 3"],
+                answer: "أ) 0"
+            },
+            {
+                difficulty: "hard",
+                text: "أوجد قيمة <span class='math'>k</span> إذا كان <span class='math'>x - 3</span> عامل من عوامل <span class='math'>P(x) = 2x<sup>3</sup> - 5x<sup>2</sup> + kx - 9</span>.",
+                options: ["أ) -4", "ب) -2", "ج) 2", "د) 4"],
+                answer: "ج) 2"
+            },
+            {
+                difficulty: "hard",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 7x<sup>2</sup> + 16x - 12 = 0</span>.",
+                options: ["أ) 1, 2, 6", "ب) -1, 2, 6", "ج) 1, -2, 6", "د) 1, 2, -6"],
+                answer: "أ) 1, 2, 6"
+            },
+            {
+                difficulty: "hard",
+                text: "فكك الكسر: <span class='math'><div class='fraction'><span class='num'>x<sup>2</sup> - 4x + 3</span><span class='den'>x<sup>3</sup> - 2x<sup>2</sup> - x + 2</span></div></span> إلى كسور جزئية.",
+                options: [
+                    "أ) <span class='math'><div class='fraction'><span class='num'>1</span><span class='den'>x - 2</span></div> + <div class='fraction'><span class='num'>2</span><span class='den'>x + 1</span></div></span>",
+                    "ب) <span class='math'><div class='fraction'><span class='num'>1</span><span class='den'>x - 2</span></div> + <div class='fraction'><span class='num'>-2</span><span class='den'>x + 1</span></div></span>",
+                    "ج) <span class='math'><div class='fraction'><span class='num'>-1</span><span class='den'>x - 2</span></div> + <div class='fraction'><span class='num'>2</span><span class='den'>x + 1</span></div></span>",
+                    "د) <span class='math'><div class='fraction'><span class='num'>-1</span><span class='den'>x - 2</span></div> + <div class='fraction'><span class='num'>-2</span><span class='den'>x + 1</span></div></span>"
+                ],
+                answer: "أ) <span class='math'><div class='fraction'><span class='num'>1</span><span class='den'>x - 2</span></div> + <div class='fraction'><span class='num'>2</span><span class='den'>x + 1</span></div></span>"
+            },
+            // الصفحة 22
+            {
+                difficulty: "hard",
+                text: "إذا كان <span class='math'>P(x) = x<sup>3</sup> + ax<sup>2</sup> + bx + c</span> و <span class='math'>P(1) = 2</span> و <span class='math'>P(2) = 3</span> و <span class='math'>P(3) = 10</span>، فأوجد قيم <span class='math'>a, b, c</span>.",
+                options: [
+                    "أ) <span class='math'>a = -2, b = -1, c = 4</span>",
+                    "ب) <span class='math'>a = -2, b = 1, c = 4</span>",
+                    "ج) <span class='math'>a = 2, b = -1, c = 4</span>",
+                    "د) <span class='math'>a = 2, b = 1, c = 4</span>"
+                ],
+                answer: "أ) <span class='math'>a = -2, b = -1, c = 4</span>"
+            },
+            {
+                difficulty: "hard",
+                text: "أوجد باقي قسمة <span class='math'>P(x) = 3x<sup>3</sup> - 2x<sup>2</sup> + 4x - 5</span> على <span class='math'>x<sup>2</sup> + x - 2</span>.",
+                options: ["أ) 7x - 9", "ب) -7x + 9", "ج) 7x + 9", "د) -7x - 9"],
+                answer: "ب) -7x + 9"
+            },
+            {
+                difficulty: "hard",
+                text: "حل المعادلة: <span class='math'>x<sup>4</sup> - 5x<sup>3</sup> + 5x<sup>2</sup> + 5x - 6 = 0</span>.",
+                options: ["أ) -1, 1, 2, 3", "ب) -2, -1, 1, 3", "ج) -1, 1, 3, 2", "د) -3, -1, 1, 2"],
+                answer: "أ) -1, 1, 2, 3"
+            },
+            {
+                difficulty: "hard",
+                text: "فكك الكسر: <span class='math'><div class='fraction'><span class='num'>2x + 1</span><span class='den'>x<sup>2</sup> - 4</span></div></span> إلى كسور جزئية.",
+                options: [
+                    "أ) <div class='fraction'><span class='num'>1</span><span class='den'>2(x - 2)</span></div> + <div class='fraction'><span class='num'>1</span><span class='den'>2(x + 2)</span></div>",
+                    "ب) <div class='fraction'><span class='num'>1</span><span class='den'>x - 2</span></div> + <div class='fraction'><span class='num'>1</span><span class='den'>x + 2</span></div>",
+                    "ج) <div class='fraction'><span class='num'>-1</span><span class='den'>2(x - 2)</span></div> + <div class='fraction'><span class='num'>1</span><span class='den'>2(x + 2)</span></div>",
+                    "د) <div class='fraction'><span class='num'>1</span><span class='den'>2(x - 2)</span></div> + <div class='fraction'><span class='num'>-1</span><span class='den'>2(x + 2)</span></div>"
+                ],
+                answer: "أ) <div class='fraction'><span class='num'>1</span><span class='den'>2(x - 2)</span></div> + <div class='fraction'><span class='num'>1</span><span class='den'>2(x + 2)</span></div>"
+            },
+            {
+                difficulty: "hard",
+                text: "إذا كان <span class='math'>P(x) = 2x<sup>3</sup> - 5x<sup>2</sup> + 4x - 3</span>، فأوجد باقي قسمة <span class='math'>P(x)</span> على <span class='math'>(x - 1)<sup>2</sup></span>.",
+                options: ["أ) x - 2", "ب) -x + 2", "ج) x + 2", "د) -x - 2"],
+                answer: "ب) -x + 2"
+            },
+            // الصفحة 23
+            {
+                difficulty: "hard",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 6x<sup>2</sup> + 11x - 6 = 0</span>.",
+                options: ["أ) 1, 2, 3", "ب) -1, 2, 3", "ج) 1, -2, 3", "د) 1, 2, -3"],
+                answer: "أ) 1, 2, 3"
+            },
+            {
+                difficulty: "hard",
+                text: "فكك الكسر: <span class='math'><div class='fraction'><span class='num'>3x<sup>2</sup> - 2x + 1</span><span class='den'>x<sup>3</sup> - 3x + 2</span></div></span> إلى كسور جزئية.",
+                options: [
+                    "أ) <div class='fraction'><span class='num'>2</span><span class='den'>x - 1</span></div> + <div class='fraction'><span class='num'>1</span><span class='den'>x - 2</span></div>",
+                    "ب) <div class='fraction'><span class='num'>2</span><span class='den'>x - 1</span></div> + <div class='fraction'><span class='num'>-1</span><span class='den'>x - 2</span></div>",
+                    "ج) <div class='fraction'><span class='num'>-2</span><span class='den'>x - 1</span></div> + <div class='fraction'><span class='num'>1</span><span class='den'>x - 2</span></div>",
+                    "د) <div class='fraction'><span class='num'>-2</span><span class='den'>x - 1</span></div> + <div class='fraction'><span class='num'>-1</span><span class='den'>x - 2</span></div>"
+                ],
+                answer: "أ) <div class='fraction'><span class='num'>2</span><span class='den'>x - 1</span></div> + <div class='fraction'><span class='num'>1</span><span class='den'>x - 2</span></div>"
+            },
+            {
+                difficulty: "hard",
+                text: "إذا كان <span class='math'>P(x) = x<sup>3</sup> - 4x<sup>2</sup> + 5x - 2</span>، فأوجد باقي قسمة <span class='math'>P(x)</span> على <span class='math'>(x - 1)(x - 2)</span>.",
+                options: ["أ) 0", "ب) 1", "ج) 2", "د) 3"],
+                answer: "أ) 0"
+            },
+            {
+                difficulty: "hard",
+                text: "أوجد قيمة <span class='math'>k</span> إذا كان <span class='math'>x - 1</span> عامل من عوامل <span class='math'>P(x) = 2x<sup>3</sup> - 3x<sup>2</sup> + kx - 4</span>.",
+                options: ["أ) -1", "ب) 0", "ج) 1", "د) 2"],
+                answer: "ج) 1"
+            },
+            {
+                difficulty: "hard",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 5x<sup>2</sup> + 8x - 4 = 0</span>.",
+                options: ["أ) 1, 2, 2", "ب) -1, 2, 2", "ج) 1, -2, 2", "د) 1, 2, -2"],
+                answer: "أ) 1, 2, 2"
+            },
+            // الصفحة 24
+            {
+                difficulty: "hard",
+                text: "فكك الكسر: <span class='math'><div class='fraction'><span class='num'>x<sup>2</sup> + 3x + 2</span><span class='den'>x<sup>3</sup> - x</span></div></span> إلى كسور جزئية.",
+                options: [
+                    "أ) <span class='math'><div class='fraction'><span class='num'>-2</span><span class='den'>x</span></div> + <div class='fraction'><span class='num'>3</span><span class='den'>x - 1</span></div> + <div class='fraction'><span class='num'>1</span><span class='den'>x + 1</span></div></span>",
+                    "ب) <span class='math'><div class='fraction'><span class='num'>2</span><span class='den'>x</span></div> + <div class='fraction'><span class='num'>3</span><span class='den'>x - 1</span></div> + <div class='fraction'><span class='num'>-1</span><span class='den'>x + 1</span></div></span>",
+                    "ج) <span class='math'><div class='fraction'><span class='num'>-2</span><span class='den'>x</span></div> + <div class='fraction'><span class='num'>-3</span><span class='den'>x - 1</span></div> + <div class='fraction'><span class='num'>1</span><span class='den'>x + 1</span></div></span>",
+                    "د) <span class='math'><div class='fraction'><span class='num'>2</span><span class='den'>x</span></div> + <div class='fraction'><span class='num'>-3</span><span class='den'>x - 1</span></div> + <div class='fraction'><span class='num'>-1</span><span class='den'>x + 1</span></div></span>"
+                ],
+                answer: "أ) <span class='math'><div class='fraction'><span class='num'>-2</span><span class='den'>x</span></div> + <div class='fraction'><span class='num'>3</span><span class='den'>x - 1</span></div> + <div class='fraction'><span class='num'>1</span><span class='den'>x + 1</span></div></span>"
+            },
+            {
+                difficulty: "hard",
+                text: "إذا كان <span class='math'>P(x) = x<sup>3</sup> - 3x<sup>2</sup> + 2x + 5</span>، فأوجد باقي قسمة <span class='math'>P(x)</span> على <span class='math'>x<sup>2</sup> - 4</span>.",
+                options: ["أ) 10x + 5", "ب) -10x + 5", "ج) 10x - 5", "د) -10x - 5"],
+                answer: "ب) -10x + 5"
+            },
+            {
+                difficulty: "hard",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 7x<sup>2</sup> + 14x - 8 = 0</span>.",
+                options: ["أ) 1, 2, 4", "ب) -1, 2, 4", "ج) 1, -2, 4", "د) 1, 2, -4"],
+                answer: "أ) 1, 2, 4"
+            },
+            {
+                difficulty: "hard",
+                text: "فكك الكسر: <span class='math'><div class='fraction'><span class='num'>4x + 3</span><span class='den'>x<sup>2</sup> - 9</span></div></span> إلى كسور جزئية.",
+                options: [
+                    "أ) <div class='fraction'><span class='num'>5</span><span class='den'>6(x - 3)</span></div> + <div class='fraction'><span class='num'>19</span><span class='den'>6(x + 3)</span></div>",
+                    "ب) <div class='fraction'><span class='num'>5</span><span class='den'>6(x - 3)</span></div> + <div class='fraction'><span class='num'>-19</span><span class='den'>6(x + 3)</span></div>",
+                    "ج) <div class='fraction'><span class='num'>-5</span><span class='den'>6(x - 3)</span></div> + <div class='fraction'><span class='num'>19</span><span class='den'>6(x + 3)</span></div>",
+                    "د) <div class='fraction'><span class='num'>-5</span><span class='den'>6(x - 3)</span></div> + <div class='fraction'><span class='num'>-19</span><span class='den'>6(x + 3)</span></div>"
+                ],
+                answer: "أ) <div class='fraction'><span class='num'>5</span><span class='den'>6(x - 3)</span></div> + <div class='fraction'><span class='num'>19</span><span class='den'>6(x + 3)</span></div>"
+            },
+            {
+                difficulty: "hard",
+                text: "إذا كان <span class='math'>P(x) = 3x<sup>3</sup> - 2x<sup>2</sup> + 4x - 5</span>، فأوجد باقي قسمة <span class='math'>P(x)</span> على <span class='math'>(x + 1)(x - 2)</span>.",
+                options: ["أ) -7", "ب) -3", "ج) 3", "د) 7"],
+                answer: "أ) -7"
+            },
+            // الصفحة 25
+            {
+                difficulty: "hard",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 3x<sup>2</sup> - 4x + 12 = 0</span>.",
+                options: ["أ) -3, -2, 2", "ب) -2, 2, 3", "ج) -3, 2, 2", "د) -2, -2, 3"],
+                answer: "ب) -2, 2, 3"
+            },
+            {
+                difficulty: "hard",
+                text: "فكك الكسر: <span class='math'><div class='fraction'><span class='num'>2x<sup>2</sup> - 3x + 1</span><span class='den'>x<sup>3</sup> - 2x<sup>2</sup> - x + 2</span></div></span> إلى كسور جزئية.",
+                options: [
+                    "أ) <div class='fraction'><span class='num'>1</span><span class='den'>x - 2</span></div> + <div class='fraction'><span class='num'>1</span><span class='den'>x + 1</span></div>",
+                    "ب) <div class='fraction'><span class='num'>1</span><span class='den'>x - 2</span></div> + <div class='fraction'><span class='num'>-1</span><span class='den'>x + 1</span></div>",
+                    "ج) <div class='fraction'><span class='num'>-1</span><span class='den'>x - 2</span></div> + <div class='fraction'><span class='num'>1</span><span class='den'>x + 1</span></div>",
+                    "د) <div class='fraction'><span class='num'>-1</span><span class='den'>x - 2</span></div> + <div class='fraction'><span class='num'>-1</span><span class='den'>x + 1</span></div>"
+                ],
+                answer: "أ) <div class='fraction'><span class='num'>1</span><span class='den'>x - 2</span></div> + <div class='fraction'><span class='num'>1</span><span class='den'>x + 1</span></div>"
+            },
+            {
+                difficulty: "hard",
+                text: "إذا كان <span class='math'>P(x) = 2x<sup>3</sup> - 5x<sup>2</sup> + 4x - 3</span>، فأوجد باقي قسمة <span class='math'>P(x)</span> على <span class='math'>(x - 1)<sup>2</sup></span>.",
+                options: ["أ) x - 2", "ب) -x + 2", "ج) x + 2", "د) -x - 2"],
+                answer: "ب) -x + 2"
+            },
+            {
+                difficulty: "hard",
+                text: "أوجد قيمة <span class='math'>k</span> إذا كان <span class='math'>x + 1</span> عامل من عوامل <span class='math'>P(x) = 3x<sup>3</sup> - 2x<sup>2</sup> + kx + 4</span>.",
+                options: ["أ) -5", "ب) -3", "ج) 3", "د) 5"],
+                answer: "أ) -5"
+            },
+            {
+                difficulty: "hard",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 6x<sup>2</sup> + 3x + 10 = 0</span>.",
+                options: ["أ) -2, -1, 5", "ب) -2, 1, 5", "ج) -1, 2, 5", "د) 1, 2, 5"],
+                answer: "ب) -2, 1, 5"
+            },
+            // الصفحة 26
+            {
+                difficulty: "hard",
+                text: "فكك الكسر: <span class='math'><div class='fraction'><span class='num'>3x + 2</span><span class='den'>x<sup>2</sup> - 4</span></div></span> إلى كسور جزئية.",
+                options: [
+                    "أ) <div class='fraction'><span class='num'>7</span><span class='den'>4(x - 2)</span></div> + <div class='fraction'><span class='num'>5</span><span class='den'>4(x + 2)</span></div>",
+                    "ب) <div class='fraction'><span class='num'>7</span><span class='den'>4(x - 2)</span></div> + <div class='fraction'><span class='num'>-5</span><span class='den'>4(x + 2)</span></div>",
+                    "ج) <div class='fraction'><span class='num'>-7</span><span class='den'>4(x - 2)</span></div> + <div class='fraction'><span class='num'>5</span><span class='den'>4(x + 2)</span></div>",
+                    "د) <div class='fraction'><span class='num'>-7</span><span class='den'>4(x - 2)</span></div> + <div class='fraction'><span class='num'>-5</span><span class='den'>4(x + 2)</span></div>"
+                ],
+                answer: "أ) <div class='fraction'><span class='num'>7</span><span class='den'>4(x - 2)</span></div> + <div class='fraction'><span class='num'>5</span><span class='den'>4(x + 2)</span></div>"
+            },
+            {
+                difficulty: "hard",
+                text: "إذا كان <span class='math'>P(x) = x<sup>3</sup> - 4x<sup>2</sup> + 5x - 2</span>، فأوجد باقي قسمة <span class='math'>P(x)</span> على <span class='math'>x<sup>2</sup> - 3x + 2</span>.",
+                options: ["أ) 0", "ب) 1", "ج) 2", "د) 3"],
+                answer: "أ) 0"
+            },
+            {
+                difficulty: "hard",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 2x<sup>2</sup> - 5x + 6 = 0</span>.",
+                options: ["أ) -3, -2, 1", "ب) -3, 1, 2", "ج) -2, 1, 3", "د) 1, 2, 3"],
+                answer: "ج) -2, 1, 3"
+            },
+            {
+                difficulty: "hard",
+                text: "فكك الكسر: <span class='math'><div class='fraction'><span class='num'>x<sup>2</sup> + 2x + 3</span><span class='den'>x<sup>3</sup> - 3x<sup>2</sup> + 4</span></div></span> إلى كسور جزئية.",
+                options: [
+                    "أ) <div class='fraction'><span class='num'>1</span><span class='den'>x - 1</span></div> + <div class='fraction'><span class='num'>2</span><span class='den'>x - 2</span></div>",
+                    "ب) <div class='fraction'><span class='num'>1</span><span class='den'>x - 1</span></div> + <div class='fraction'><span class='num'>-2</span><span class='den'>x - 2</span></div>",
+                    "ج) <div class='fraction'><span class='num'>-1</span><span class='den'>x - 1</span></div> + <div class='fraction'><span class='num'>2</span><span class='den'>x - 2</span></div>",
+                    "د) <div class='fraction'><span class='num'>-1</span><span class='den'>x - 1</span></div> + <div class='fraction'><span class='num'>-2</span><span class='den'>x - 2</span></div>"
+                ],
+                answer: "أ) <div class='fraction'><span class='num'>1</span><span class='den'>x - 1</span></div> + <div class='fraction'><span class='num'>2</span><span class='den'>x - 2</span></div>"
+            },
+            {
+                difficulty: "hard",
+                text: "إذا كان <span class='math'>P(x) = 2x<sup>3</sup> - 3x<sup>2</sup> + 4x - 5</span>، فأوجد باقي قسمة <span class='math'>P(x)</span> على <span class='math'>(x + 1)(x - 1)</span>.",
+                options: ["أ) -4", "ب) -2", "ج) 2", "د) 4"],
+                answer: "أ) -4"
+            },
+            // الصفحة 27
+            {
+                difficulty: "hard",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 5x<sup>2</sup> + 7x - 3 = 0</span>.",
+                options: ["أ) 1, 1, 3", "ب) -1, 1, 3", "ج) 1, 3, 3", "د) -1, 3, 3"],
+                answer: "أ) 1, 1, 3"
+            },
+            {
+                difficulty: "hard",
+                text: "فكك الكسر: <span class='math'><div class='fraction'><span class='num'>4x<sup>2</sup> - 3x + 2</span><span class='den'>x<sup>3</sup> - 2x<sup>2</sup> + x</span></div></span> إلى كسور جزئية.",
+                options: [
+                    "أ) <div class='fraction'><span class='num'>2</span><span class='den'>x</span></div> + <div class='fraction'><span class='num'>-3</span><span class='den'>x - 1</span></div> + <div class='fraction'><span class='num'>1</span><span class='den'>x - 1</span></div>",
+                    "ب) <div class='fraction'><span class='num'>2</span><span class='den'>x</span></div> + <div class='fraction'><span class='num'>3</span><span class='den'>x - 1</span></div> + <div class='fraction'><span class='num'>-1</span><span class='den'>x - 1</span></div>",
+                    "ج) <div class='fraction'><span class='num'>-2</span><span class='den'>x</span></div> + <div class='fraction'><span class='num'>3</span><span class='den'>x - 1</span></div> + <div class='fraction'><span class='num'>1</span><span class='den'>x - 1</span></div>",
+                    "د) <div class='fraction'><span class='num'>-2</span><span class='den'>x</span></div> + <div class='fraction'><span class='num'>-3</span><span class='den'>x - 1</span></div> + <div class='fraction'><span class='num'>-1</span><span class='den'>x - 1</span></div>"
+                ],
+                answer: "ب) <div class='fraction'><span class='num'>2</span><span class='den'>x</span></div> + <div class='fraction'><span class='num'>3</span><span class='den'>x - 1</span></div> + <div class='fraction'><span class='num'>-1</span><span class='den'>x - 1</span></div>"
+            },
+            {
+                difficulty: "hard",
+                text: "إذا كان <span class='math'>P(x) = 3x<sup>3</sup> - 2x<sup>2</sup> + 4x - 5</span>، فأوجد باقي قسمة <span class='math'>P(x)</span> على <span class='math'>(x - 1)(x + 2)</span>.",
+                options: ["أ) -7", "ب) -3", "ج) 3", "د) 7"],
+                answer: "أ) -7"
+            },
+            {
+                difficulty: "hard",
+                text: "أوجد قيمة <span class='math'>k</span> إذا كان <span class='math'>x - 2</span> عامل من عوامل <span class='math'>P(x) = 2x<sup>3</sup> - 5x<sup>2</sup> + kx - 4</span>.",
+                options: ["أ) -2", "ب) 0", "ج) 2", "د) 4"],
+                answer: "ج) 2"
+            },
+            {
+                difficulty: "hard",
+                text: "حل المعادلة: <span class='math'>x<sup>3</sup> - 4x<sup>2</sup> + x + 6 = 0</span>.",
+                options: ["أ) -2, -1, 3", "ب) -2, 1, 3", "ج) -1, 2, 3", "د) 1, 2, 3"],
+                answer: "ب) -2, 1, 3"
+            }
+        ];
+
+        let currentPage = 1;
+        const questionsPerPage = 5;
+        const totalPages = Math.ceil(allQuestions.length / questionsPerPage);
+
+        function showPage(pageNum) {
+            currentPage = pageNum;
+            const startIndex = (pageNum - 1) * questionsPerPage;
+            const endIndex = startIndex + questionsPerPage;
+            const pageQuestions = allQuestions.slice(startIndex, endIndex);
+            
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            
+            pageQuestions.forEach(question => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = `question ${question.difficulty}`;
+                
+                const questionText = document.createElement('div');
+                questionText.className = 'question-text';
+                questionText.innerHTML = question.text;
+                
+                const optionsList = document.createElement('ul');
+                optionsList.className = 'options';
+                
+                question.options.forEach(option => {
+                    const optionItem = document.createElement('li');
+                    optionItem.className = 'option';
+                    optionItem.innerHTML = option;
+                    optionsList.appendChild(optionItem);
+                });
+                
+                const showAnswerBtn = document.createElement('button');
+                showAnswerBtn.className = 'show-answer-btn';
+                showAnswerBtn.textContent = 'إظهار الإجابة';
+                showAnswerBtn.onclick = function() { toggleAnswer(this); };
+                
+                const answerDiv = document.createElement('div');
+                answerDiv.className = 'answer';
+                answerDiv.innerHTML = `الإجابة الصحيحة: ${question.answer}`;
+                
+                questionDiv.appendChild(questionText);
+                questionDiv.appendChild(optionsList);
+                questionDiv.appendChild(showAnswerBtn);
+                questionDiv.appendChild(answerDiv);
+                
+                container.appendChild(questionDiv);
+            });
+            
+            updatePageInfo();
+            updatePagination();
+            updateNavigationButtons();
+        }
+
+        function updatePageInfo() {
+            const pageNumber = document.getElementById('page-number');
+            pageNumber.textContent = `الصفحة ${currentPage} من ${totalPages}`;
+        }
+
+        function updatePagination() {
+            const pagination = document.getElementById('pagination');
+            pagination.innerHTML = '';
+            
+            // حساب نطاق الصفحات التي سيتم عرضها
+            let startPage = Math.max(1, currentPage - 4);
+            let endPage = Math.min(totalPages, startPage + 8);
+            
+            if (endPage - startPage < 8) {
+                startPage = Math.max(1, endPage - 8);
+            }
+            
+            // إضافة زر للصفحة الأولى إذا لم تكن في النطاق
+            if (startPage > 1) {
+                const firstBtn = document.createElement('button');
+                firstBtn.className = 'page-btn';
+                firstBtn.textContent = '1';
+                firstBtn.onclick = () => showPage(1);
+                pagination.appendChild(firstBtn);
+                
+                if (startPage > 2) {
+                    const dots = document.createElement('span');
+                    dots.textContent = '...';
+                    dots.style.padding = '0 5px';
+                    pagination.appendChild(dots);
+                }
+            }
+            
+            // إضافة أزرار الصفحات في النطاق
+            for (let i = startPage; i <= endPage; i++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.className = 'page-btn';
+                if (i === currentPage) {
+                    pageBtn.classList.add('active');
+                }
+                pageBtn.textContent = i;
+                pageBtn.onclick = () => showPage(i);
+                pagination.appendChild(pageBtn);
+            }
+            
+            // إضافة زر للصفحة الأخيرة إذا لم تكن في النطاق
+            if (endPage < totalPages) {
+                if (endPage < totalPages - 1) {
+                    const dots = document.createElement('span');
+                    dots.textContent = '...';
+                    dots.style.padding = '0 5px';
+                    pagination.appendChild(dots);
+                }
+                
+                const lastBtn = document.createElement('button');
+                lastBtn.className = 'page-btn';
+                lastBtn.textContent = totalPages;
+                lastBtn.onclick = () => showPage(totalPages);
+                pagination.appendChild(lastBtn);
+            }
+        }
+
+        function updateNavigationButtons() {
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            
+            prevBtn.disabled = currentPage === 1;
+            nextBtn.disabled = currentPage === totalPages;
+        }
+
+        function previousPage() {
+            if (currentPage > 1) {
+                showPage(currentPage - 1);
+            }
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                showPage(currentPage + 1);
+            }
+        }
+
+        function toggleAnswer(button) {
+            const answer = button.nextElementSibling;
+            if (answer.style.display === 'block') {
+                answer.style.display = 'none';
+                button.textContent = 'إظهار الإجابة';
+            } else {
+                answer.style.display = 'block';
+                button.textContent = 'إخفاء الإجابة';
+            }
+        }
+
+        function showTab(difficulty) {
+            // إزالة النشاط من كل التبويبات
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // تفعيل التبويب المطلوب
+            document.querySelector(`.tab.${difficulty}`).classList.add('active');
+            
+            // الانتقال إلى أول صفحة من هذا المستوى
+            if (difficulty === 'easy') {
+                showPage(1);
+            } else if (difficulty === 'medium') {
+                showPage(10);
+            } else if (difficulty === 'hard') {
+                showPage(19);
+            }
+        }
+
+        // عرض الصفحة الأولى عند تحميل الصفحة
+        window.onload = function() {
+            showPage(1);
+        };
+    </script>
+</body>
+</html>
